@@ -1,0 +1,29 @@
+# Resume Parser - Required Libraries
+# Core modules: resume_processing_pipeline, integrated_resume_processor, 
+# hybrid_resume_extractor, LLM_cleaning_optimized
+
+# Document Processing (Docling)
+docling>=1.0.0                # Document conversion and extraction
+docling-core>=1.0.0           # Core Docling types and models
+
+# AI/ML Libraries
+openai>=1.0.0                 # Azure OpenAI for LLM processing
+torch>=2.0.0                  # PyTorch for GPU/CPU processing
+easyocr>=1.6.0                # OCR engine for text extraction
+pytesseract>=0.3.10           # Tesseract OCR wrapper
+
+# PDF Processing
+PyMuPDF>=1.23.0               # PDF operations (imported as fitz)
+pdf2image>=1.16.0             # Convert PDF to images
+Pillow>=9.0.0                 # Image processing (imported as PIL)
+
+# Data Processing
+numpy>=1.24.0                 # Numerical operations
+
+# Configuration & Utilities
+python-dotenv>=1.0.0          # Environment variable management
+pydantic>=2.0.0               # Data validation (used by docling)
+
+# Optional Dependencies
+phonenumbers>=8.13.12         # Phone number extraction and validation
+    
