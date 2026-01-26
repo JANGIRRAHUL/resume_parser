@@ -1,0 +1,6 @@
+# Resume Parser - Python Dependencies
+
+# Install all dependencies from app directory
+-r app/requirements.txt
+
+# Additional root-level dependencies (if any)
