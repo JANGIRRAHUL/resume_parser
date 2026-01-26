@@ -15,8 +15,12 @@ import logging
 from pathlib import Path
 from typing import Dict, List, Optional, Any
 
-from resume_processing_pipeline import ResumeDocumentProcessor
-from hybrid_resume_extractor import HybridResumeExtractor
+try:
+    from app.resume_processing_pipeline import ResumeDocumentProcessor
+    from app.hybrid_resume_extractor import HybridResumeExtractor
+except ImportError:
+    from resume_processing_pipeline import ResumeDocumentProcessor
+    from hybrid_resume_extractor import HybridResumeExtractor
 
 
 # Configure logging

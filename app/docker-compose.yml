@@ -1,0 +1,47 @@
+version: '3.8'
+
+services:
+  parsing-service:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: resume-parsing-service
+    ports:
+      - "8000:8000"
+    environment:
+      # Azure Service Bus
+      - AZURE_SERVICE_BUS_CONNECTION_STRING=${AZURE_SERVICE_BUS_CONNECTION_STRING}
+      - AZURE_SERVICE_BUS_RESUME_TOPIC=${AZURE_SERVICE_BUS_RESUME_TOPIC:-resume-events}
+      - AZURE_SERVICE_BUS_SUBSCRIPTION=${AZURE_SERVICE_BUS_SUBSCRIPTION:-parsing-service-sub}
+      
+      # Azure Storage
+      - AZURE_STORAGE_CONNECTION_STRING=${AZURE_STORAGE_CONNECTION_STRING}
+      - AZURE_STORAGE_RESUME_CONTAINER=${AZURE_STORAGE_RESUME_CONTAINER:-resumes}
+      
+      # Azure OpenAI
+      - AZURE_OPENAI_ENDPOINT=${AZURE_OPENAI_ENDPOINT}
+      - AZURE_OPENAI_API_KEY=${AZURE_OPENAI_API_KEY}
+      - AZURE_OPENAI_DEPLOYMENT_NAME=${AZURE_OPENAI_DEPLOYMENT_NAME:-gpt-4o}
+      
+      # API Gateway
+      - API_GATEWAY_URL=${API_GATEWAY_URL:-http://api-gateway:3000}
+      
+      # Service Configuration
+      - LOG_LEVEL=${LOG_LEVEL:-INFO}
+      - ENABLE_SERVICE_BUS=${ENABLE_SERVICE_BUS:-true}
+    volumes:
+      - ./logs:/app/logs
+      - ./temp:/app/temp
+    restart: unless-stopped
+    networks:
+      - qubithire-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+networks:
+  qubithire-network:
+    external: true

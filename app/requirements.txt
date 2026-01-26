@@ -1,0 +1,59 @@
+# FastAPI and Web Framework
+fastapi==0.104.1
+uvicorn[standard]==0.24.0
+pydantic==2.5.0
+pydantic-settings==2.1.0
+
+# Azure SDKs
+azure-storage-blob==12.19.0
+azure-servicebus==7.11.4
+azure-identity==1.15.0
+
+# Azure OpenAI
+openai==1.6.1
+
+# HTTP Client
+httpx==0.25.2
+
+# Docling and Document Processing
+docling==1.0.0
+docling-core==1.0.0
+
+# OCR Libraries
+pytesseract==0.3.10
+easyocr==1.7.0
+pdf2image==1.16.3
+
+# PDF Processing
+PyMuPDF==1.23.8
+
+# Image Processing
+Pillow==10.1.0
+opencv-python==4.8.1.78
+
+# Deep Learning
+torch==2.1.1
+torchvision==0.16.1
+
+# NLP and Text Processing
+spacy==3.7.2
+nltk==3.8.1
+
+# Data Processing
+numpy==1.26.2
+pandas==2.1.4
+
+# Utilities
+python-dotenv==1.0.0
+python-multipart==0.0.6
+
+# Logging and Monitoring
+colorlog==6.8.0
+
+# Testing (optional)
+pytest==7.4.3
+pytest-asyncio==0.21.1
+httpx==0.25.2
+
+# Type Checking (optional)
+mypy==1.7.1

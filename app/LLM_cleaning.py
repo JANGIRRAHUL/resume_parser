@@ -6,14 +6,20 @@ from datetime import datetime
 import asyncio
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
-from Prompts.prompts import work_experience_system_prompt, work_experience_user_prompt, education_system_prompt, education_user_prompt, skills_system_prompt, projects_system_prompt, projects_user_prompt, certifications_system_prompt, certifications_user_prompt, skills_user_prompt, personal_info_system_prompt, personal_info_user_prompt, unknown_sections_system_prompt, unknown_sections_user_prompt, link_mapping_system_prompt, link_mapping_user_prompt
+try:
+    from app.Prompts.prompts import work_experience_system_prompt, work_experience_user_prompt, education_system_prompt, education_user_prompt, skills_system_prompt, projects_system_prompt, projects_user_prompt, certifications_system_prompt, certifications_user_prompt, skills_user_prompt, personal_info_system_prompt, personal_info_user_prompt, unknown_sections_system_prompt, unknown_sections_user_prompt, link_mapping_system_prompt, link_mapping_user_prompt
+except ImportError:
+    from Prompts.prompts import work_experience_system_prompt, work_experience_user_prompt, education_system_prompt, education_user_prompt, skills_system_prompt, projects_system_prompt, projects_user_prompt, certifications_system_prompt, certifications_user_prompt, skills_user_prompt, personal_info_system_prompt, personal_info_user_prompt, unknown_sections_system_prompt, unknown_sections_user_prompt, link_mapping_system_prompt, link_mapping_user_prompt
 import numpy as np
 from dotenv import load_dotenv
 import os
 import time
 import sys
 import traceback
-from integrated_resume_processor import IntegratedResumeProcessor
+try:
+    from app.integrated_resume_processor import IntegratedResumeProcessor
+except ImportError:
+    from integrated_resume_processor import IntegratedResumeProcessor
 load_dotenv()
 
 class AzureGPT4oConfig:
